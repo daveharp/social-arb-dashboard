@@ -1,0 +1,1663 @@
+[
+  {
+    "ticker": "NVDA",
+    "name": "NVIDIA",
+    "composite_score": -0.2869,
+    "acceleration": -0.2313,
+    "sources": [
+      "stocktwits",
+      "sec_insiders",
+      "market_data",
+      "google_news"
+    ],
+    "trade_signal": {
+      "action": "NO_ACTION",
+      "confidence": 0.25,
+      "acceleration": -0.2313,
+      "reasons": [
+        "score_v4=0.317",
+        "phase=DORMANT",
+        "organic_z=-1.41",
+        "accel=-0.23",
+        "source_health=1.00"
+      ],
+      "invalidation": "N/A",
+      "thesis": "No actionable signal detected.",
+      "bull_case": "",
+      "bear_case": "",
+      "catalysts": [],
+      "model_version": "v4",
+      "phase": "DORMANT",
+      "score_v3": 0.3915,
+      "components": {
+        "momentum": 0.1479,
+        "acceleration": 0.1791,
+        "stocktwits_volume": 0.5,
+        "stocktwits_bull_ratio": 0.798,
+        "sentiment": 0.5357,
+        "top_keyword": 0.6036,
+        "source_agreement": 0.6,
+        "source_health": 1.0,
+        "consensus_penalty": 0.05,
+        "consensus_count_penalty": 0.0,
+        "consensus_breadth_penalty": 0.1429,
+        "consensus_dup_penalty": 0.0,
+        "pricing_penalty": 0.0,
+        "reliability_penalty": 0.0,
+        "social_velocity": 0.0,
+        "social_sentiment": 0.5357,
+        "insider_signal": 0.0,
+        "crowded_penalty": 0.0
+      }
+    },
+    "keywords": {
+      "$sec_total_purchase_value": {
+        "current": 10000.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$news_count_24h": {
+        "current": 14.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.4113
+      },
+      "$sec_form4_purchase_count": {
+        "current": 1.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$rvol20": {
+        "current": 1.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$stocktwits_volume": {
+        "current": 30.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$news_sentiment": {
+        "current": 0.0714,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -0.7071
+      },
+      "$price_close": {
+        "current": 177.19,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.4142
+      },
+      "$sec_first_time_buyers": {
+        "current": 0.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$volume_raw": {
+        "current": 310416947.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.4142
+      },
+      "nvda": {
+        "current": 7.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.4142
+      },
+      "nvidia": {
+        "current": 12.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.4084
+      },
+      "$sec_form4_count": {
+        "current": 1.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$stocktwits_bull_ratio": {
+        "current": 85.71,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 1.192
+      },
+      "$price_ret_1d_pct": {
+        "current": -2.24,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 1.4142
+      },
+      "$price_ret_5d_pct": {
+        "current": 0.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$news_unique_sources_24h": {
+        "current": 10.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.4142
+      },
+      "$sec_insider_score": {
+        "current": 0.3016,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$news_dup_ratio_24h": {
+        "current": 0.0714,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 1.4135
+      }
+    }
+  },
+  {
+    "ticker": "TSLA",
+    "name": "Tesla",
+    "composite_score": 0.1412,
+    "acceleration": 0.1912,
+    "sources": [
+      "stocktwits",
+      "sec_insiders",
+      "market_data",
+      "google_news"
+    ],
+    "trade_signal": {
+      "action": "NO_ACTION",
+      "confidence": 0.25,
+      "acceleration": 0.1912,
+      "reasons": [
+        "score_v4=0.437",
+        "phase=TRANSITION",
+        "organic_z=0.00",
+        "accel=0.19",
+        "source_health=1.00"
+      ],
+      "invalidation": "N/A",
+      "thesis": "No actionable signal detected.",
+      "bull_case": "",
+      "bear_case": "",
+      "catalysts": [],
+      "model_version": "v4",
+      "phase": "TRANSITION",
+      "score_v3": 0.5477,
+      "components": {
+        "momentum": 0.5,
+        "acceleration": 0.4608,
+        "stocktwits_volume": 0.5,
+        "stocktwits_bull_ratio": 0.8524,
+        "sentiment": 0.5,
+        "top_keyword": 0.6036,
+        "source_agreement": 0.6,
+        "source_health": 1.0,
+        "consensus_penalty": 0.0,
+        "consensus_count_penalty": 0.0,
+        "consensus_breadth_penalty": 0.0,
+        "consensus_dup_penalty": 0.0,
+        "pricing_penalty": 0.0,
+        "reliability_penalty": 0.0,
+        "social_velocity": 0.0,
+        "social_sentiment": 0.5,
+        "insider_signal": 0.0,
+        "crowded_penalty": 0.0
+      }
+    },
+    "keywords": {
+      "$sec_total_purchase_value": {
+        "current": 10000.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 1.4142
+      },
+      "$news_count_24h": {
+        "current": 7.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.4142
+      },
+      "$sec_form4_purchase_count": {
+        "current": 1.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 1.4142
+      },
+      "$rvol20": {
+        "current": 1.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "cybertruck": {
+        "current": 1.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$stocktwits_volume": {
+        "current": 30.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$news_sentiment": {
+        "current": 0.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.4142
+      },
+      "$price_close": {
+        "current": 402.51,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.4142
+      },
+      "$sec_first_time_buyers": {
+        "current": 0.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$volume_raw": {
+        "current": 56752370.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 1.4142
+      },
+      "$sec_form4_count": {
+        "current": 1.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 1.4142
+      },
+      "$stocktwits_bull_ratio": {
+        "current": 64.29,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 1.4094
+      },
+      "$price_ret_1d_pct": {
+        "current": -0.1067,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 1.4142
+      },
+      "$price_ret_5d_pct": {
+        "current": 0.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$news_unique_sources_24h": {
+        "current": 5.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.4142
+      },
+      "$sec_insider_score": {
+        "current": 0.3016,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 1.4142
+      },
+      "$news_dup_ratio_24h": {
+        "current": 0.1429,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 1.4142
+      },
+      "tesla": {
+        "current": 5.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.4142
+      },
+      "tsla": {
+        "current": 4.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.4142
+      },
+      "elon musk": {
+        "current": 1.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      }
+    }
+  },
+  {
+    "ticker": "SPY",
+    "name": "SPY ETF",
+    "composite_score": 0.2698,
+    "acceleration": 0.3254,
+    "sources": [
+      "stocktwits",
+      "sec_insiders",
+      "market_data",
+      "google_news"
+    ],
+    "trade_signal": {
+      "action": "NO_ACTION",
+      "confidence": 0.25,
+      "acceleration": 0.3254,
+      "reasons": [
+        "score_v4=0.490",
+        "phase=ACCELERATING",
+        "organic_z=1.41",
+        "accel=0.33",
+        "source_health=1.00"
+      ],
+      "invalidation": "N/A",
+      "thesis": "No actionable signal detected.",
+      "bull_case": "",
+      "bear_case": "",
+      "catalysts": [],
+      "model_version": "v4",
+      "phase": "ACCELERATING",
+      "score_v3": 0.6141,
+      "components": {
+        "momentum": 0.8536,
+        "acceleration": 0.5502,
+        "stocktwits_volume": 0.5,
+        "stocktwits_bull_ratio": 0.6535,
+        "sentiment": 0.5,
+        "top_keyword": 0.6036,
+        "source_agreement": 0.6,
+        "source_health": 1.0,
+        "consensus_penalty": 0.1,
+        "consensus_count_penalty": 0.0,
+        "consensus_breadth_penalty": 0.0,
+        "consensus_dup_penalty": 0.5,
+        "pricing_penalty": 0.0,
+        "reliability_penalty": 0.0,
+        "social_velocity": 0.0,
+        "social_sentiment": 0.5,
+        "insider_signal": 0.0,
+        "crowded_penalty": 0.0
+      }
+    },
+    "keywords": {
+      "$sec_total_purchase_value": {
+        "current": 10000.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$news_count_24h": {
+        "current": 2.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 1.4142
+      },
+      "$sec_form4_purchase_count": {
+        "current": 1.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$rvol20": {
+        "current": 1.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$stocktwits_volume": {
+        "current": 30.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$news_sentiment": {
+        "current": 0.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$price_close": {
+        "current": 685.99,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.4142
+      },
+      "market": {
+        "current": 1.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$sec_first_time_buyers": {
+        "current": 0.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$volume_raw": {
+        "current": 83072210.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 1.4142
+      },
+      "$sec_form4_count": {
+        "current": 1.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$stocktwits_bull_ratio": {
+        "current": 63.64,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.614
+      },
+      "$price_ret_1d_pct": {
+        "current": 0.4245,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 1.4142
+      },
+      "$price_ret_5d_pct": {
+        "current": 0.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$news_unique_sources_24h": {
+        "current": 2.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 1.4142
+      },
+      "spy": {
+        "current": 2.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 1.4142
+      },
+      "$sec_insider_score": {
+        "current": 0.3016,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$news_dup_ratio_24h": {
+        "current": 0.5,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.4142
+      }
+    }
+  },
+  {
+    "ticker": "AMD",
+    "name": "AMD",
+    "composite_score": -0.1562,
+    "acceleration": -0.2118,
+    "sources": [
+      "stocktwits",
+      "sec_insiders",
+      "market_data",
+      "google_news"
+    ],
+    "trade_signal": {
+      "action": "NO_ACTION",
+      "confidence": 0.25,
+      "acceleration": -0.2118,
+      "reasons": [
+        "score_v4=0.364",
+        "phase=DORMANT",
+        "organic_z=-1.40",
+        "accel=-0.21",
+        "source_health=1.00"
+      ],
+      "invalidation": "N/A",
+      "thesis": "No actionable signal detected.",
+      "bull_case": "",
+      "bear_case": "",
+      "catalysts": [],
+      "model_version": "v4",
+      "phase": "DORMANT",
+      "score_v3": 0.4353,
+      "components": {
+        "momentum": 0.1507,
+        "acceleration": 0.1921,
+        "stocktwits_volume": 0.5,
+        "stocktwits_bull_ratio": 0.8522,
+        "sentiment": 0.7857,
+        "top_keyword": 0.6036,
+        "source_agreement": 0.6,
+        "source_health": 1.0,
+        "consensus_penalty": 0.0,
+        "consensus_count_penalty": 0.0,
+        "consensus_breadth_penalty": 0.0,
+        "consensus_dup_penalty": 0.0,
+        "pricing_penalty": 0.0,
+        "reliability_penalty": 0.0,
+        "social_velocity": 0.0,
+        "social_sentiment": 0.7857,
+        "insider_signal": 0.0,
+        "crowded_penalty": 0.0
+      }
+    },
+    "keywords": {
+      "amd": {
+        "current": 7.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.397
+      },
+      "$sec_total_purchase_value": {
+        "current": 100000.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$news_count_24h": {
+        "current": 7.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.4084
+      },
+      "$sec_form4_purchase_count": {
+        "current": 10.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$rvol20": {
+        "current": 1.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$stocktwits_volume": {
+        "current": 30.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$news_sentiment": {
+        "current": 0.5714,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 1.4142
+      },
+      "$price_close": {
+        "current": 200.21,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.4142
+      },
+      "$sec_first_time_buyers": {
+        "current": 0.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$volume_raw": {
+        "current": 31224111.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.4142
+      },
+      "amd stock": {
+        "current": 1.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.4142
+      },
+      "$sec_form4_count": {
+        "current": 10.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$stocktwits_bull_ratio": {
+        "current": 81.82,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 1.4086
+      },
+      "$price_ret_1d_pct": {
+        "current": 0.0525,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 1.4142
+      },
+      "$price_ret_5d_pct": {
+        "current": 0.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$news_unique_sources_24h": {
+        "current": 5.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.4142
+      },
+      "$sec_insider_score": {
+        "current": 0.316,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$news_dup_ratio_24h": {
+        "current": 0.1429,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 1.4132
+      }
+    }
+  },
+  {
+    "ticker": "META",
+    "name": "Meta",
+    "composite_score": -0.4151,
+    "acceleration": -0.5916,
+    "sources": [
+      "stocktwits",
+      "sec_insiders",
+      "market_data",
+      "google_news"
+    ],
+    "trade_signal": {
+      "action": "NO_ACTION",
+      "confidence": 0.25,
+      "acceleration": -0.5916,
+      "reasons": [
+        "score_v4=0.255",
+        "phase=DORMANT",
+        "organic_z=-1.41",
+        "accel=-0.59",
+        "source_health=1.00",
+        "insiders=1"
+      ],
+      "invalidation": "N/A",
+      "thesis": "No actionable signal detected.",
+      "bull_case": "",
+      "bear_case": "",
+      "catalysts": [],
+      "model_version": "v4",
+      "phase": "DORMANT",
+      "score_v3": 0.2825,
+      "components": {
+        "momentum": 0.1472,
+        "acceleration": 0.0,
+        "stocktwits_volume": 0.5,
+        "stocktwits_bull_ratio": 0.1464,
+        "sentiment": 0.3571,
+        "top_keyword": 0.6036,
+        "source_agreement": 0.6,
+        "source_health": 1.0,
+        "consensus_penalty": 0.0,
+        "consensus_count_penalty": 0.0,
+        "consensus_breadth_penalty": 0.0,
+        "consensus_dup_penalty": 0.0,
+        "pricing_penalty": 0.0,
+        "reliability_penalty": 0.0,
+        "social_velocity": 0.0,
+        "social_sentiment": 0.3571,
+        "insider_signal": 0.3333,
+        "crowded_penalty": 0.0
+      }
+    },
+    "keywords": {
+      "$sec_total_purchase_value": {
+        "current": 230000.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$news_count_24h": {
+        "current": 7.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.4123
+      },
+      "$sec_form4_purchase_count": {
+        "current": 23.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$rvol20": {
+        "current": 1.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$stocktwits_volume": {
+        "current": 30.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$news_sentiment": {
+        "current": -0.2857,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.4136
+      },
+      "$price_close": {
+        "current": 648.18,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.4142
+      },
+      "$sec_first_time_buyers": {
+        "current": 0.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$volume_raw": {
+        "current": 15669294.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 1.4142
+      },
+      "$sec_form4_count": {
+        "current": 23.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$stocktwits_bull_ratio": {
+        "current": 75.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.4142
+      },
+      "$price_ret_1d_pct": {
+        "current": 0.7351,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.4142
+      },
+      "$price_ret_5d_pct": {
+        "current": 0.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$news_unique_sources_24h": {
+        "current": 3.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.4049
+      },
+      "$sec_insider_score": {
+        "current": 0.3368,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$news_dup_ratio_24h": {
+        "current": 0.1429,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 1.414
+      },
+      "meta": {
+        "current": 7.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.4113
+      }
+    }
+  },
+  {
+    "ticker": "AAPL",
+    "name": "Apple",
+    "composite_score": 0.0,
+    "acceleration": 0.0,
+    "sources": [
+      "stocktwits",
+      "sec_insiders",
+      "market_data",
+      "google_news"
+    ],
+    "trade_signal": {
+      "action": "SELL",
+      "confidence": 0.69,
+      "acceleration": 0.0,
+      "reasons": [
+        "score_v4=0.411",
+        "phase=EXHAUSTING",
+        "organic_z=0.00",
+        "accel=0.00",
+        "source_health=1.00"
+      ],
+      "invalidation": "If phase returns to EARLY/ACCELERATING and score_v4 > 0.60",
+      "thesis": "The information edge appears closed: trend is crowded or fading, with weaker upside asymmetry.",
+      "bull_case": "",
+      "bear_case": "",
+      "catalysts": [],
+      "model_version": "v4",
+      "phase": "EXHAUSTING",
+      "score_v3": 0.5174,
+      "components": {
+        "momentum": 0.5,
+        "acceleration": 0.3333,
+        "stocktwits_volume": 0.5,
+        "stocktwits_bull_ratio": 0.8536,
+        "sentiment": 0.45,
+        "top_keyword": 0.6036,
+        "source_agreement": 0.6,
+        "source_health": 1.0,
+        "consensus_penalty": 0.0,
+        "consensus_count_penalty": 0.0,
+        "consensus_breadth_penalty": 0.0,
+        "consensus_dup_penalty": 0.0,
+        "pricing_penalty": 0.0,
+        "reliability_penalty": 0.0,
+        "social_velocity": 0.0,
+        "social_sentiment": 0.45,
+        "insider_signal": 0.0,
+        "crowded_penalty": 0.0
+      }
+    },
+    "keywords": {
+      "$sec_total_purchase_value": {
+        "current": 140000.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$news_count_24h": {
+        "current": 10.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.4142
+      },
+      "$sec_form4_purchase_count": {
+        "current": 14.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$rvol20": {
+        "current": 1.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$stocktwits_volume": {
+        "current": 30.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$news_sentiment": {
+        "current": -0.1,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 1.4142
+      },
+      "$price_close": {
+        "current": 264.18,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.4142
+      },
+      "$sec_first_time_buyers": {
+        "current": 0.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$volume_raw": {
+        "current": 72232024.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 1.4142
+      },
+      "apple": {
+        "current": 9.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$sec_form4_count": {
+        "current": 14.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$stocktwits_bull_ratio": {
+        "current": 80.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 1.4142
+      },
+      "$price_ret_1d_pct": {
+        "current": -3.1634,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.4142
+      },
+      "$price_ret_5d_pct": {
+        "current": 0.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$news_unique_sources_24h": {
+        "current": 7.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$sec_insider_score": {
+        "current": 0.3224,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$news_dup_ratio_24h": {
+        "current": 0.1,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 1.4142
+      },
+      "aapl": {
+        "current": 7.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.4142
+      }
+    }
+  },
+  {
+    "ticker": "MSFT",
+    "name": "Microsoft",
+    "composite_score": -0.2061,
+    "acceleration": -0.1535,
+    "sources": [
+      "stocktwits",
+      "sec_insiders",
+      "market_data",
+      "google_news"
+    ],
+    "trade_signal": {
+      "action": "NO_ACTION",
+      "confidence": 0.25,
+      "acceleration": -0.1535,
+      "reasons": [
+        "score_v4=0.369",
+        "phase=DORMANT",
+        "organic_z=0.00",
+        "accel=-0.15",
+        "source_health=1.00"
+      ],
+      "invalidation": "N/A",
+      "thesis": "No actionable signal detected.",
+      "bull_case": "",
+      "bear_case": "",
+      "catalysts": [],
+      "model_version": "v4",
+      "phase": "DORMANT",
+      "score_v3": 0.4656,
+      "components": {
+        "momentum": 0.5,
+        "acceleration": 0.231,
+        "stocktwits_volume": 0.5,
+        "stocktwits_bull_ratio": 0.5815,
+        "sentiment": 0.4091,
+        "top_keyword": 0.6036,
+        "source_agreement": 0.6,
+        "source_health": 1.0,
+        "consensus_penalty": 0.0,
+        "consensus_count_penalty": 0.0,
+        "consensus_breadth_penalty": 0.0,
+        "consensus_dup_penalty": 0.0,
+        "pricing_penalty": 0.0,
+        "reliability_penalty": 0.0,
+        "social_velocity": 0.0,
+        "social_sentiment": 0.4091,
+        "insider_signal": 0.0,
+        "crowded_penalty": 0.0
+      }
+    },
+    "keywords": {
+      "microsoft": {
+        "current": 11.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.4142
+      },
+      "$sec_total_purchase_value": {
+        "current": 130000.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$news_count_24h": {
+        "current": 11.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.4142
+      },
+      "$sec_form4_purchase_count": {
+        "current": 13.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$rvol20": {
+        "current": 1.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$stocktwits_volume": {
+        "current": 30.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$news_sentiment": {
+        "current": -0.1818,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.4142
+      },
+      "$price_close": {
+        "current": 392.74,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.4142
+      },
+      "$sec_first_time_buyers": {
+        "current": 0.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$volume_raw": {
+        "current": 51268782.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 1.4142
+      },
+      "azure": {
+        "current": 1.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$sec_form4_count": {
+        "current": 13.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$stocktwits_bull_ratio": {
+        "current": 82.35,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.3261
+      },
+      "$price_ret_1d_pct": {
+        "current": 0.4758,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 1.4142
+      },
+      "$price_ret_5d_pct": {
+        "current": 0.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$news_unique_sources_24h": {
+        "current": 4.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.4142
+      },
+      "$sec_insider_score": {
+        "current": 0.3208,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$news_dup_ratio_24h": {
+        "current": 0.0909,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 1.4142
+      },
+      "msft": {
+        "current": 10.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.4142
+      }
+    }
+  },
+  {
+    "ticker": "AMZN",
+    "name": "Amazon",
+    "composite_score": 0.5468,
+    "acceleration": 0.4415,
+    "sources": [
+      "stocktwits",
+      "sec_insiders",
+      "market_data",
+      "google_news"
+    ],
+    "trade_signal": {
+      "action": "WATCH",
+      "confidence": 0.54,
+      "acceleration": 0.4415,
+      "reasons": [
+        "score_v4=0.524",
+        "phase=ACCELERATING",
+        "organic_z=1.41",
+        "accel=0.44",
+        "source_health=1.00"
+      ],
+      "invalidation": "Upgrade/downgrade once phase or score_v4 crosses BUY/SELL thresholds",
+      "thesis": "AMZN shows neutral social signals with z-score 0.55.",
+      "bull_case": "Awaiting clearer signals.",
+      "bear_case": "Risk of social interest fading.",
+      "catalysts": [
+        "Social media trend",
+        "News catalyst",
+        "Market sentiment shift"
+      ],
+      "model_version": "v4",
+      "phase": "ACCELERATING",
+      "score_v3": 0.6582,
+      "components": {
+        "momentum": 0.8536,
+        "acceleration": 0.6277,
+        "stocktwits_volume": 0.5,
+        "stocktwits_bull_ratio": 0.8391,
+        "sentiment": 0.5,
+        "top_keyword": 0.6036,
+        "source_agreement": 0.6,
+        "source_health": 1.0,
+        "consensus_penalty": 0.05,
+        "consensus_count_penalty": 0.0,
+        "consensus_breadth_penalty": 0.1429,
+        "consensus_dup_penalty": 0.0,
+        "pricing_penalty": 0.0,
+        "reliability_penalty": 0.0,
+        "social_velocity": 0.0,
+        "social_sentiment": 0.5,
+        "insider_signal": 0.0,
+        "crowded_penalty": 0.0
+      }
+    },
+    "keywords": {
+      "$sec_total_purchase_value": {
+        "current": 110000.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$news_count_24h": {
+        "current": 14.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 1.2247
+      },
+      "$sec_form4_purchase_count": {
+        "current": 11.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$rvol20": {
+        "current": 1.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$stocktwits_volume": {
+        "current": 30.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "amazon": {
+        "current": 13.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 1.2247
+      },
+      "$news_sentiment": {
+        "current": 0.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 1.4108
+      },
+      "$price_close": {
+        "current": 210.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 1.4142
+      },
+      "$sec_first_time_buyers": {
+        "current": 0.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$volume_raw": {
+        "current": 57191213.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 1.4142
+      },
+      "aws": {
+        "current": 2.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 1.4142
+      },
+      "$sec_form4_count": {
+        "current": 11.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$stocktwits_bull_ratio": {
+        "current": 87.5,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 1.3564
+      },
+      "$price_ret_1d_pct": {
+        "current": 1.5327,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 1.4142
+      },
+      "$price_ret_5d_pct": {
+        "current": 0.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$news_unique_sources_24h": {
+        "current": 10.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -0.7071
+      },
+      "$sec_insider_score": {
+        "current": 0.3176,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$news_dup_ratio_24h": {
+        "current": 0.0714,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.1922
+      },
+      "amzn": {
+        "current": 8.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 1.4142
+      }
+    }
+  },
+  {
+    "ticker": "GME",
+    "name": "GameStop",
+    "composite_score": 0.1489,
+    "acceleration": 0.1489,
+    "sources": [
+      "stocktwits",
+      "sec_insiders",
+      "market_data",
+      "google_news"
+    ],
+    "trade_signal": {
+      "action": "NO_ACTION",
+      "confidence": 0.25,
+      "acceleration": 0.1489,
+      "reasons": [
+        "score_v4=0.381",
+        "phase=TRANSITION",
+        "organic_z=0.00",
+        "accel=0.15",
+        "source_health=0.75"
+      ],
+      "invalidation": "N/A",
+      "thesis": "No actionable signal detected.",
+      "bull_case": "",
+      "bear_case": "",
+      "catalysts": [],
+      "model_version": "v4",
+      "phase": "TRANSITION",
+      "score_v3": 0.4565,
+      "components": {
+        "momentum": 0.5,
+        "acceleration": 0.4326,
+        "stocktwits_volume": 0.5,
+        "stocktwits_bull_ratio": 0.1464,
+        "sentiment": 0.75,
+        "top_keyword": 0.6036,
+        "source_agreement": 0.4,
+        "source_health": 0.75,
+        "consensus_penalty": 0.1,
+        "consensus_count_penalty": 0.0,
+        "consensus_breadth_penalty": 0.0,
+        "consensus_dup_penalty": 0.5,
+        "pricing_penalty": 0.0,
+        "reliability_penalty": 0.0,
+        "social_velocity": 0.0,
+        "social_sentiment": 0.75,
+        "insider_signal": 0.0,
+        "crowded_penalty": 0.0
+      }
+    },
+    "keywords": {
+      "gamestop": {
+        "current": 2.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$sec_total_purchase_value": {
+        "current": 0.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$news_count_24h": {
+        "current": 2.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 1.4142
+      },
+      "$sec_form4_purchase_count": {
+        "current": 0.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$rvol20": {
+        "current": 1.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$stocktwits_volume": {
+        "current": 30.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$news_sentiment": {
+        "current": 0.5,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 1.4142
+      },
+      "$price_close": {
+        "current": 24.03,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.4142
+      },
+      "$sec_first_time_buyers": {
+        "current": 0.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$volume_raw": {
+        "current": 4328710.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.4142
+      },
+      "$sec_form4_count": {
+        "current": 0.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$stocktwits_bull_ratio": {
+        "current": 86.67,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.4142
+      },
+      "$price_ret_1d_pct": {
+        "current": 1.0088,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 1.4142
+      },
+      "$price_ret_5d_pct": {
+        "current": 0.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$news_unique_sources_24h": {
+        "current": 2.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 1.4142
+      },
+      "$sec_insider_score": {
+        "current": 0.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$news_dup_ratio_24h": {
+        "current": 0.5,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 1.4142
+      },
+      "gme": {
+        "current": 1.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "stock": {
+        "current": 1.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      }
+    }
+  },
+  {
+    "ticker": "COIN",
+    "name": "Coinbase",
+    "composite_score": -0.2706,
+    "acceleration": -0.0706,
+    "sources": [
+      "stocktwits",
+      "sec_insiders",
+      "market_data",
+      "google_news"
+    ],
+    "trade_signal": {
+      "action": "NO_ACTION",
+      "confidence": 0.25,
+      "acceleration": -0.0706,
+      "reasons": [
+        "score_v4=0.400",
+        "phase=DORMANT",
+        "organic_z=0.00",
+        "accel=-0.07",
+        "source_health=1.00"
+      ],
+      "invalidation": "N/A",
+      "thesis": "No actionable signal detected.",
+      "bull_case": "",
+      "bear_case": "",
+      "catalysts": [],
+      "model_version": "v4",
+      "phase": "DORMANT",
+      "score_v3": 0.5046,
+      "components": {
+        "momentum": 0.5,
+        "acceleration": 0.2862,
+        "stocktwits_volume": 0.5,
+        "stocktwits_bull_ratio": 0.8536,
+        "sentiment": 0.4167,
+        "top_keyword": 0.6036,
+        "source_agreement": 0.6,
+        "source_health": 1.0,
+        "consensus_penalty": 0.0,
+        "consensus_count_penalty": 0.0,
+        "consensus_breadth_penalty": 0.0,
+        "consensus_dup_penalty": 0.0,
+        "pricing_penalty": 0.0,
+        "reliability_penalty": 0.0,
+        "social_velocity": 0.0,
+        "social_sentiment": 0.4167,
+        "insider_signal": 0.0,
+        "crowded_penalty": 0.0
+      }
+    },
+    "keywords": {
+      "coin": {
+        "current": 6.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.3363
+      },
+      "$sec_total_purchase_value": {
+        "current": 130000.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$news_count_24h": {
+        "current": 6.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.3728
+      },
+      "$sec_form4_purchase_count": {
+        "current": 13.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$rvol20": {
+        "current": 1.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$stocktwits_volume": {
+        "current": 30.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$news_sentiment": {
+        "current": -0.1667,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.3755
+      },
+      "$price_close": {
+        "current": 175.85,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.4142
+      },
+      "$sec_first_time_buyers": {
+        "current": 0.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$volume_raw": {
+        "current": 11407344.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.4142
+      },
+      "coinbase": {
+        "current": 2.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.3363
+      },
+      "$sec_form4_count": {
+        "current": 13.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$stocktwits_bull_ratio": {
+        "current": 75.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 1.4142
+      },
+      "$price_ret_1d_pct": {
+        "current": 0.2851,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 1.4142
+      },
+      "$price_ret_5d_pct": {
+        "current": 0.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$news_unique_sources_24h": {
+        "current": 5.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": -1.3887
+      },
+      "$sec_insider_score": {
+        "current": 0.3208,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "crypto": {
+        "current": 2.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      },
+      "$news_dup_ratio_24h": {
+        "current": 0.1667,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 1.397
+      },
+      "bitcoin": {
+        "current": 1.0,
+        "mean": 0.0,
+        "stddev": 0.0,
+        "zscore": 0.0
+      }
+    }
+  }
+]

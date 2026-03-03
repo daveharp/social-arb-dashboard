@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Social Arbitrage Dashboard</title>
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0a0a12; color: #e0e0e0; min-height: 100vh; padding: 2rem; }
+    .header { text-align: center; margin-bottom: 2rem; }
+    .header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .header h1 span { color: #f472b6; }
+    .last-updated { color: #64748b; font-size: 0.9rem; }
+    .refresh-btn { background: #7dd3fc; color: #000; border: none; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; margin-top: 0.5rem; }
+    .stats-bar { display: flex; justify-content: center; gap: 2rem; margin-bottom: 2rem; flex-wrap: wrap; }
+    .stat-box { background: #1e293b; padding: 1rem 2rem; border-radius: 12px; text-align: center; }
+    .stat-num { font-size: 1.5rem; font-weight: bold; color: #7dd3fc; }
+    .stat-label { font-size: 0.8rem; color: #94a3b8; }
+    table { width: 100%; max-width: 900px; margin: 0 auto; border-collapse: collapse; background: #1e293b; border-radius: 12px; overflow: hidden; }
+    th, td { padding: 1rem; text-align: left; border-bottom: 1px solid #334155; }
+    th { background: #0f172a; color: #94a3b8; font-weight: 600; }
+    tr:hover { background: #334155; }
+    .ticker { font-weight: bold; color: #7dd3fc; }
+    .score { font-weight: bold; }
+    .score.positive { color: #4ade80; }
+    .score.negative { color: #f87171; }
+    .signal { padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.8rem; }
+    .signal.watch { background: #facc15; color: #000; }
+    .signal.sell { background: #f87171; color: #fff; }
+    .signal.no-action { background: #475569; color: #94a3b8; }
+    .empty { text-align: center; padding: 3rem; color: #64748b; }
+    .loading { text-align: center; padding: 3rem; color: #7dd3fc; }
+    .phase { font-size: 0.75rem; color: #64748b; }
+    .error { background: #f87171; color: white; padding: 1rem; border-radius: 8px; text-align: center; margin-bottom: 1rem; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    function App() {
+      const [signals, setSignals] = React.useState([]);
+      const [loading, setLoading] = React.useState(true);
+      const [error, setError] = React.useState(null);
+      const [lastUpdated, setLastUpdated] = React.useState(null);
+
+      const fetchSignals = async () => {
+        setLoading(true);
+        setError(null);
+        try {
+          const response = await fetch('./latest-signals.json');
+          if (!response.ok) throw new Error('Failed to load signals');
+          const data = await response.json();
+          setSignals(data);
+          setLastUpdated(new Date().toLocaleString());
+        } catch (err) {
+          setError(err.message);
+        } finally {
+          setLoading(false);
+        }
+      };
+
+      React.useEffect(() => {
+        fetchSignals();
+        const interval = setInterval(fetchSignals, 60000); // Refresh every minute
+        return () => clearInterval(interval);
+      }, []);
+
+      const sortedSignals = [...signals].sort((a, b) => 
+        (b.composite_score || 0) - (a.composite_score || 0)
+      );
+
+      const strongSignals = sortedSignals.filter(s => (s.composite_score || 0) > 1.0);
+      const watchSignals = sortedSignals.filter(s => (s.composite_score || 0) >= 0.5 && (s.composite_score || 0) <= 1.0);
+
+      if (loading && signals.length === 0) {
+        return <div className="loading">Loading signals...</div>;
+      }
+
+      if (error) {
+        return <div className="error">Error: {error}</div>;
+      }
+
+      return (
+        <div>
+          <div className="header">
+            <h1>📈 Social <span>Arbitrage</span> Dashboard</h1>
+            <p className="last-updated">Last updated: {lastUpdated}</p>
+            <button className="refresh-btn" onClick={fetchSignals}>🔄 Refresh</button>
+          </div>
+
+          <div className="stats-bar">
+            <div className="stat-box">
+              <div className="stat-num">{signals.length}</div>
+              <div className="stat-label">Tickers</div>
+            </div>
+            <div className="stat-box">
+              <div className="stat-num">{strongSignals.length}</div>
+              <div className="stat-label">Strong Signals</div>
+            </div>
+            <div className="stat-box">
+              <div className="stat-num">{watchSignals.length}</div>
+              <div className="stat-label">Watching</div>
+            </div>
+          </div>
+
+          {strongSignals.length > 0 && (
+            <div>
+              <h2 style={{color: '#facc15', marginBottom: '1rem'}}>🔥 Strong Signals (z &gt; 1.0)</h2>
+              <table style={{marginBottom: '2rem'}}>
+                <thead>
+                  <tr>
+                    <th>Ticker</th>
+                    <th>Company</th>
+                    <th>Score</th>
+                    <th>Signal</th>
+                    <th>Top Keyword</th>
+                    <th>Phase</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {strongSignals.map(s => (
+                    <tr key={s.ticker}>
+                      <td className="ticker">{s.ticker}</td>
+                      <td>{s.company || '-'}</td>
+                      <td className="score positive">{(s.composite_score || 0).toFixed(2)}</td>
+                      <td><span className="signal watch">WATCH</span></td>
+                      <td>{s.top_keyword || '-'}</td>
+                      <td className="phase">{s.phase || '-'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+
+          <h2 style={{color: '#7dd3fc', marginBottom: '1rem'}}>📊 All Tickers</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Ticker</th>
+                <th>Company</th>
+                <th>Score</th>
+                <th>Signal</th>
+                <th>Top Keyword</th>
+                <th>Phase</th>
+              </tr>
+            </thead>
+            <tbody>
+              {sortedSignals.map(s => (
+                <tr key={s.ticker}>
+                  <td className="ticker">{s.ticker}</td>
+                  <td>{s.company || '-'}</td>
+                  <td className={`score ${(s.composite_score || 0) >= 0 ? 'positive' : 'negative'}`}>
+                    {(s.composite_score || 0).toFixed(2)}
+                  </td>
+                  <td>
+                    <span className={`signal ${
+                      (s.composite_score || 0) > 1.0 ? 'watch' : 
+                      (s.trade_signal?.signal || 'no-action').toLowerCase().replace('_', '-')
+                    }`}>
+                      {s.trade_signal?.signal || 'NO_ACTION'}
+                    </span>
+                  </td>
+                  <td>{s.top_keyword || '-'}</td>
+                  <td className="phase">{s.phase || '-'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
+          {signals.length === 0 && (
+            <div className="empty">
+              <p>No signals data available.</p>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>
