@@ -45,8 +45,25 @@ function StatCard({ label, value, color }: { label: string; value: string | numb
 // ─── Detail Panel ─────────────────────────────────────────────────────────────
 
 function DetailPanel({ candidate, onClose }: { candidate: StrategyCandidate; onClose: () => void }) {
+  // U2 FIX: scroll lock on body while panel is open
+  useEffect(() => {
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = prev; };
+  }, []);
+
+  // U2 FIX: close on Escape key
+  useEffect(() => {
+    const handler = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    document.addEventListener('keydown', handler);
+    return () => document.removeEventListener('keydown', handler);
+  }, [onClose]);
+
   return (
-    <div className="fixed inset-y-0 right-0 z-50 w-full max-w-md border-l border-white/8 bg-slate-900 shadow-2xl overflow-y-auto">
+    <>
+      {/* U2 FIX: semi-transparent backdrop — clicking it closes the panel */}
+      <div className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm" onClick={onClose} />
+      <div className="fixed inset-y-0 right-0 z-50 w-full max-w-md border-l border-white/8 bg-slate-900 shadow-2xl overflow-y-auto">
       <div className="sticky top-0 bg-slate-900 border-b border-white/8 px-6 py-4 flex items-center justify-between">
         <div>
           <p className="font-mono text-xl font-bold text-white">{candidate.ticker}</p>
@@ -224,6 +241,7 @@ function DetailPanel({ candidate, onClose }: { candidate: StrategyCandidate; onC
         )}
       </div>
     </div>
+    </>
   );
 }
 
@@ -303,6 +321,11 @@ function EvaluateTicker({ onResult }: { onResult: (c: StrategyCandidate) => void
   const evaluate = async () => {
     const t = ticker.trim().toUpperCase();
     if (!t) return;
+    // Q6 FIX: validate ticker format before sending to backend
+    if (!/^[A-Z]{1,6}(\.[A-Z]{1,2})?$/.test(t)) {
+      setError('Invalid ticker format (e.g. AAPL, BRK.B)');
+      return;
+    }
     setLoading(true);
     setError(null);
     try {
@@ -348,28 +371,29 @@ export function StrategyLab() {
   const [filter, setFilter] = useState<'all' | 'buy' | 'watch' | 'avoid'>('all');
   const [selected, setSelected] = useState<StrategyCandidate | null>(null);
 
+  const load = async (showLoading = false) => {
+    if (showLoading) setLoading(true);
+    try {
+      const [cands, h] = await Promise.all([
+        api.strategyCandidates(),
+        api.strategyHealth(),
+      ]);
+      setCandidates(cands);
+      setHealth(h);
+      setError(null);
+    } catch (e: any) {
+      setError(e.message || 'Failed to load strategy data');
+    } finally {
+      if (showLoading) setLoading(false);
+    }
+  };
+
   useEffect(() => {
-    let cancelled = false;
-    const load = async () => {
-      setLoading(true);
-      try {
-        const [cands, h] = await Promise.all([
-          api.strategyCandidates(),
-          api.strategyHealth(),
-        ]);
-        if (!cancelled) {
-          setCandidates(cands);
-          setHealth(h);
-          setError(null);
-        }
-      } catch (e: any) {
-        if (!cancelled) setError(e.message || 'Failed to load strategy data');
-      } finally {
-        if (!cancelled) setLoading(false);
-      }
-    };
-    load();
-    return () => { cancelled = true; };
+    load(true);
+    // F7 FIX: auto-refresh every 15 min to stay in sync with Signals tab
+    const id = window.setInterval(() => load(false), 15 * 60 * 1000);
+    return () => window.clearInterval(id);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const visible = filter === 'all' ? candidates : candidates.filter(c => c.recommendation === filter);
@@ -409,8 +433,28 @@ export function StrategyLab() {
           {filterBtn('Buy', 'buy', 'bg-emerald-900/60 text-emerald-200 border-emerald-500/40')}
           {filterBtn('Watch', 'watch', 'bg-yellow-900/60 text-yellow-200 border-yellow-500/40')}
           {filterBtn('Avoid', 'avoid', 'bg-red-900/60 text-red-200 border-red-500/40')}
+          {/* F5 FIX: renamed from "Re-evaluate all" — this only reloads the cached list, not re-score */}
+          <button
+            onClick={() => load(true)}
+            disabled={loading}
+            className="rounded-lg border border-white/15 bg-slate-800/60 px-3 py-1.5 text-xs font-medium text-slate-300 hover:bg-slate-700 disabled:opacity-40 transition-colors"
+          >
+            {loading ? '…' : 'Refresh list'}
+          </button>
         </div>
-        <EvaluateTicker onResult={(c) => { setSelected(c); }} />
+        {/* F4 FIX: upsert evaluated ticker into the candidates list so it's findable */}
+        <EvaluateTicker onResult={(c) => {
+          setSelected(c);
+          setCandidates(prev => {
+            const idx = prev.findIndex(x => x.ticker === c.ticker);
+            if (idx >= 0) {
+              const next = [...prev];
+              next[idx] = c;
+              return next;
+            }
+            return [c, ...prev];
+          });
+        }} />
       </div>
 
       {/* Info panel */}

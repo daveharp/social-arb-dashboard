@@ -13,7 +13,8 @@ import type {
   TickerHistory,
 } from './types';
 
-const BASE = '/api';
+// Q5 FIX: allow overriding the API base via VITE_API_BASE env var (e.g. for staging/prod)
+const BASE = import.meta.env.VITE_API_BASE ?? '/api';
 
 async function get<T>(path: string): Promise<T> {
   const res = await fetch(`${BASE}${path}`);
