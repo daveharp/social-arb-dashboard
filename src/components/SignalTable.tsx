@@ -2,16 +2,24 @@ import { useState } from 'react';
 import type { Signal } from '../types';
 import { ScoreBadge } from './ScoreBadge';
 
-const SOURCE_COLORS: Record<string, string> = {
-  reddit:        'bg-orange-900/50 text-orange-300',
-  google_trends: 'bg-blue-900/50   text-blue-300',
-  youtube:       'bg-red-900/50    text-red-300',
-  tiktok:        'bg-pink-900/50   text-pink-300',
+// U7 FIX: explicit label map — handles snake_case, multi-word, and future source types
+const SOURCE_META: Record<string, { label: string; cls: string }> = {
+  reddit:        { label: 'Reddit',      cls: 'bg-orange-900/50 text-orange-300' },
+  reddit_wsb:    { label: 'Reddit WSB',  cls: 'bg-orange-900/50 text-orange-300' },
+  google_trends: { label: 'G-Trends',   cls: 'bg-blue-900/50   text-blue-300'   },
+  youtube:       { label: 'YouTube',     cls: 'bg-red-900/50    text-red-300'    },
+  tiktok:        { label: 'TikTok',      cls: 'bg-pink-900/50   text-pink-300'   },
+  stocktwits:    { label: 'StockTwits',  cls: 'bg-purple-900/50 text-purple-300' },
+  sec_filing:    { label: 'SEC Filing',  cls: 'bg-amber-900/50  text-amber-300'  },
+  twitter:       { label: 'Twitter',     cls: 'bg-sky-900/50    text-sky-300'    },
+  news:          { label: 'News',        cls: 'bg-slate-700     text-slate-300'  },
+  insider:       { label: 'Insider',     cls: 'bg-amber-900/50  text-amber-300'  },
 };
 
 function SourcePill({ source }: { source: string }) {
-  const cls = SOURCE_COLORS[source] ?? 'bg-slate-700 text-slate-300';
-  const label = source === 'google_trends' ? 'G-Trends' : source.charAt(0).toUpperCase() + source.slice(1);
+  const meta = SOURCE_META[source];
+  const label = meta?.label ?? source.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+  const cls   = meta?.cls   ?? 'bg-slate-700 text-slate-300';
   return <span className={`rounded px-1.5 py-0.5 text-xs font-medium ${cls}`}>{label}</span>;
 }
 
@@ -67,9 +75,12 @@ function ZBar({ value }: { value: number }) {
   return (
     <div className="relative h-1.5 w-24 rounded-full bg-slate-700">
       <div className="absolute left-1/2 top-0 h-full w-px bg-slate-500" />
-      {value >= 0
-        ? <div className={`absolute top-0 h-full rounded-full ${color}`} style={{ left: '50%', width: `${pct - 50}%` }} />
-        : <div className={`absolute top-0 h-full rounded-full ${color}`} style={{ left: `${pct}%`, width: `${50 - pct}%` }} />
+      {/* F1 FIX: render a visible 2px tick at zero so value=0 isn't invisible */}
+      {value === 0
+        ? <div className="absolute left-1/2 top-0 h-full w-0.5 -translate-x-1/2 bg-yellow-400 rounded-full" />
+        : value > 0
+          ? <div className={`absolute top-0 h-full rounded-full ${color}`} style={{ left: '50%', width: `${pct - 50}%` }} />
+          : <div className={`absolute top-0 h-full rounded-full ${color}`} style={{ left: `${pct}%`, width: `${50 - pct}%` }} />
       }
     </div>
   );
@@ -87,18 +98,22 @@ export function SignalTable({ signals, onSelect, selected }: Props) {
   const [sort, setSort] = useState<SortKey>('composite_score');
   const [asc, setAsc]   = useState(false);
 
+  // F6 FIX: nulls always sort to the bottom regardless of direction
+  function sortNullLast(a: number | undefined, b: number | undefined, dir: number): number {
+    if (a == null && b == null) return 0;
+    if (a == null) return 1;   // null always last
+    if (b == null) return -1;  // null always last
+    return dir * (a - b);
+  }
+
   const sorted = [...signals].sort((a, b) => {
     const dir = asc ? 1 : -1;
     if (sort === 'ticker') return dir * a.ticker.localeCompare(b.ticker);
     if (sort === 'price') {
-      const ap = a.keywords['$price_close']?.current ?? Number.NEGATIVE_INFINITY;
-      const bp = b.keywords['$price_close']?.current ?? Number.NEGATIVE_INFINITY;
-      return dir * (ap - bp);
+      return sortNullLast(a.keywords['$price_close']?.current, b.keywords['$price_close']?.current, dir);
     }
     if (sort === 'chg') {
-      const ac = a.keywords['$price_ret_1d_pct']?.current ?? Number.NEGATIVE_INFINITY;
-      const bc = b.keywords['$price_ret_1d_pct']?.current ?? Number.NEGATIVE_INFINITY;
-      return dir * (ac - bc);
+      return sortNullLast(a.keywords['$price_ret_1d_pct']?.current, b.keywords['$price_ret_1d_pct']?.current, dir);
     }
     return dir * (a.composite_score - b.composite_score);
   });
